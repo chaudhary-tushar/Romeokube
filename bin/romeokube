@@ -1,0 +1,4 @@
+#!/bin/bash
+
+source $Romeokub_PATH/bin/romeokube-sub/header.sh
+source $Romeokub_PATH/bin/romeokube-sub/menu.sh

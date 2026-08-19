@@ -18,9 +18,9 @@ else
   INSTALLER=$(echo "$CHOICE" | awk -F ' {2,}' '{print $1}' | tr '[:upper:]' '[:lower:]' | sed 's/ /-/g')
   INSTALLER_FILE="$Romeokub_PATH/install/desktop/optional/app-$INSTALLER.sh"
 
-  source $INSTALLER_FILE && gum spin --spinner globe --title "Install completed!" -- sleep 3
+  source "$INSTALLER_FILE" && gum spin --spinner globe --title "Install completed!" -- sleep 3
 fi
 
 clear
-source $Romeokub_PATH/bin/Romeokub-sub/header.sh
-source $Romeokub_PATH/bin/Romeokub-sub/install.sh
+source "$Romeokub_PATH"/bin/romeokube-sub/header.sh
+source "$Romeokub_PATH"/bin/romeokube-sub/install.sh

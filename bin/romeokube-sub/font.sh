@@ -15,7 +15,7 @@ set_font() {
 		fc-cache
 		cd -
 		clear
-		source $Romeokub_PATH/ascii.sh
+		source "$Romeokub_PATH"/ascii.sh
 	fi
 
 	gsettings set org.gnome.desktop.interface monospace-font-name "$font_name 10"
@@ -43,9 +43,9 @@ case $choice in
 	set_font "MesloLGS Nerd Font" "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Meslo.zip" "ttf"
 	;;
 "> Change size")
-	source $Romeokub_PATH/bin/Romeokub-sub/font-size.sh
+	source "$Romeokub_PATH"/bin/romeokube-sub/font-size.sh
 	exit
 	;;
 esac
 
-source $Romeokub_PATH/bin/Romeokub-sub/menu.sh
+source "$Romeokub_PATH"/bin/romeokube-sub/menu.sh

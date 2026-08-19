@@ -15,7 +15,7 @@ THEME=$(gum choose "${THEME_NAMES[@]}" ">> Skip" --header "Choose your current t
 
 if [ -n "$THEME" ] && [ "$THEME" != ">>-skip" ]; then
   if [ -f "$Romeokub_PATH/themes/$THEME/btop.theme" ]; then
-    cp $Romeokub_PATH/themes/$THEME/btop.theme ~/.config/btop/themes/$THEME.theme
+    cp "$Romeokub_PATH"/themes/"$THEME"/btop.theme ~/.config/btop/themes/"$THEME".theme
     sed -i "s/color_theme = \".*\"/color_theme = \"$THEME\"/g" ~/.config/btop/btop.conf
   else
     sed -i "s/color_theme = \".*\"/color_theme = \"Default\"/g" ~/.config/btop/btop.conf

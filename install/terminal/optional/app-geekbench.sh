@@ -1,7 +1,5 @@
 #!/bin/bash
 
-GB_VERSION="6.4.0"
-
 cd /tmp
 gum spin --title "Downloading Geekbench $GB_VERSION..." -- \
   curl -sLo geekbench.tar.gz "https://cdn.geekbench.com/Geekbench-${GB_VERSION}-Linux.tar.gz"

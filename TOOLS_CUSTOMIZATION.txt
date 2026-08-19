@@ -1,0 +1,188 @@
+# Romeokub Tools and Customization Guide
+
+## Overview
+Romeokub is a setup tool that configures a fresh Ubuntu installation with development tools, desktop applications, and system settings. This document outlines the tools installed by default and the points where you can customize your preferences.
+
+## Default Installation Flow
+The installation process asks for three main choices during setup:
+1. Optional desktop apps
+2. Programming languages 
+3. Development databases
+
+## Terminal Tools (Always Installed)
+These tools are installed by default on every Romeokub setup:
+
+### Required Dependencies
+- curl, git, unzip (basic utilities)
+
+### Terminal Applications
+- btop (system monitor)
+- fastfetch (system information tool)
+- GitHub CLI
+- lazydocker (Docker TUI)
+- lazygit (Git TUI)
+- neovim (advanced text editor with LazyVim configuration)
+- zellij (terminal multiplexer)
+- mise (version manager for programming languages)
+
+### System Components
+- Docker (containerization platform with pre-configured databases)
+- Shell configuration (zsh with zim framework and starship prompt)
+
+## Desktop Tools (GNOME only)
+These tools are installed when running on GNOME desktop:
+
+### Core Desktop Apps
+- Alacritty (terminal emulator)
+- Brave (web browser)
+- Flameshot (screenshot tool)
+- GNOME Sushi (quick preview)
+- GNOME Tweak Tool
+- LibreOffice (office suite)
+- VLC (media player)
+- VSCode (code editor)
+- wl-clipboard (clipboard utilities)
+
+### System Configuration
+- GNOME extensions
+- GNOME settings and hotkeys
+- GNOME theme (Tokyo Night)
+- Application grid setup
+- Dock configuration
+- Font installation
+- Framework text scaling
+- XCompose configuration
+- Ulauncher (application launcher)
+
+## Optional Tools (User Choice)
+
+### First Run Optional Apps (via gum choose)
+- Bitwarden (password manager) - *default selection*
+- Spotify (music streaming) - *default selection* 
+- Zoom (video conferencing)
+- Dropbox (cloud storage)
+- Cozy (cloud sync) - *default selection*
+
+### Programming Languages (via gum choose)
+- Ruby on Rails
+- Node.js - *default selection*
+- Go - *default selection*
+- PHP
+- Python - *default selection*
+- Elixir
+- Rust - *default selection*
+- Java
+
+### Development Databases (via gum choose, run in Docker)
+- MySQL
+- Redis - *default selection*
+- PostgreSQL - *default selection*
+
+### Additional Optional Apps (via Romeokub TUI)
+These can be installed after initial setup via the `Romeokub` command:
+- 1Password (password manager)
+- Audacity (audio editor)
+- ASDControl (Apple Studio Display control)
+- Brave (web browser) - *now installed by default instead of Chrome*
+- Chrome (web browser)
+- Cursor (AI code editor)
+- Doom Emacs (Emacs distribution)
+- Dropbox (cloud storage)
+- GIMP (image editor)
+- Geekbench (benchmarking)
+- Localsend (local file sharing)
+- Mainline Kernels (newer Linux kernels)
+- Minecraft (game)
+- OBS Studio (screen recording)
+- Obsidian (knowledge management)
+- Ollama (local LLMs)
+- Pinta (image editor)
+- Retroarch (retro game emulator)
+- RubyMine (Ruby IDE)
+- Steam (game platform)
+- Tailscale (mesh VPN)
+- VirtualBox (virtual machines)
+- Windsurf (AI code editor)
+- Zed (fast code editor)
+- Zoom (video conferencing)
+- Web Apps (custom browser apps)
+
+## Customization Points
+
+### 1. Default Optional Apps Selection
+**File:** `/install/first-run-choices.sh`
+**Current defaults:**
+```bash
+DEFAULT_OPTIONAL_APPS='Bitwarden,Spotify,Cozy'
+```
+**Customization:** Change the DEFAULT_OPTIONAL_APPS variable to your preferred defaults
+
+### 2. Default Programming Languages
+**File:** `/install/first-run-choices.sh` 
+**Current defaults:**
+```bash
+SELECTED_LANGUAGES="Python","Node.js","Rust"
+```
+**Customization:** Change the SELECTED_LANGUAGES variable to your preferred defaults
+
+### 3. Default Databases
+**File:** `/install/first-run-choices.sh`
+**Current defaults:**
+```bash
+SELECTED_DBS="Redis,PostgreSQL"
+```
+**Customization:** Change the SELECTED_DBS variable to your preferred defaults
+
+### 4. Development Editors
+**File:** `/bin/romeokube-sub/install-dev-editor.sh`
+**Current options:** Cursor, Doom Emacs, RubyMine, Windsurf, Zed
+**Customization:** Modify the CHOICES array to add/remove editors
+
+### 5. Terminal Applications
+**Files:** `/install/terminal/*.sh`
+**Customization:** Add/remove terminal app installation scripts
+
+### 6. Desktop Applications  
+**Files:** `/install/desktop/*.sh`
+**Customization:** Add/remove desktop app installation scripts
+
+### 7. Default Shell Configuration
+**Files:** `/configs/zshrc`, `/configs/starship.toml`, `/install/terminal/a-shell.sh`
+**Customization:** Modify configuration files to change shell (zsh), framework (zim), and prompt (starship)
+
+### 8. Default Editor Configuration
+**Files:** `/configs/vscode.json`, `/configs/neovim/`, etc.
+**Customization:** Modify configuration files to change default settings
+
+### 9. Theme and Appearance
+**File:** `/bin/romeokube-sub/theme.sh`
+**Customization:** Change default themes and appearance settings
+
+## How to Replace Default Tools
+
+1. **Before Installation:**
+   - Modify the default selections in `/install/first-run-choices.sh`
+   - Add/remove installation scripts in `/install/terminal/` and `/install/desktop/`
+
+2. **After Installation:**
+   - Use the `Romeokub` command to install additional optional tools
+   - Manually install/uninstall tools as needed
+   - Replace configuration files in `/configs/` directory
+
+3. **Configuration Customization:**
+   - Modify shell configs in `/configs/bashrc`, `/configs/zshrc`, `/configs/starship.toml`
+   - Change editor configs in `/configs/neovim/`, `/configs/vscode.json`
+   - Update terminal configs in `/configs/alacritty/`, etc.
+
+## Key Installation Scripts Directory Structure
+- `/install/terminal/` - Terminal tools installation
+- `/install/terminal/required/` - Required terminal tools (gum)
+- `/install/terminal/optional/` - Optional terminal tools (ollama, etc.)
+- `/install/desktop/` - Desktop tools installation  
+- `/install/desktop/optional/` - Optional desktop tools
+- `/bin/romeokube-sub/` - TUI menu system
+- `/configs/` - Default configuration files
+- `/defaults/` - Shell default configurations
+- `/applications/` - Desktop application launchers
+
+This structure allows you to easily swap out default tools by modifying the appropriate installation scripts or configuration files.

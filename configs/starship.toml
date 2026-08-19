@@ -1,0 +1,67 @@
+# Configuration for starship prompt
+
+# Set the default prompt format
+format = """
+$username$hostname$directory$git_branch$git_status$cmd_duration$line_break$character"""
+
+# Add a blank line before the prompt
+add_newline = true
+
+# Username configuration
+[username]
+format = "[$user]($style)"
+style_user = "bold dimmed blue"
+style_root = "bold dimmed red"
+show_always = true
+
+# Hostname configuration
+[hostname]
+ssh_only = false
+format = "[@$hostname]($style) "
+trim_at = ".company.com"
+style = "bold dimmed blue"
+
+# Directory configuration
+[directory]
+truncation_length = 3
+truncate_to_repo = true
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+# Git branch configuration
+[git_branch]
+format = "[$symbol$branch]($style) "
+symbol = "🌱 "
+style = "bold dimmed purple"
+
+# Git status configuration
+[git_status]
+format = "[\($all_status$ahead_behind\)]($style) "
+style = "bold red"
+
+# Command duration configuration
+[cmd_duration]
+format = "[$duration]($style) "
+style = "bold yellow"
+
+# Character configuration
+[character]
+success_symbol = "[→](bold green)"
+error_symbol = "[→](bold red)"
+vimcmd_symbol = "[←](bold green)"
+
+# Package version (if in a project directory)
+[package]
+disabled = false
+style = "bold dimmed orange"
+
+# Git commit configuration
+[git_commit]
+commit_hash_length = 7
+style = "bold dimmed orange"
+
+# Time configuration
+[time]
+disabled = false
+format = "[$time]($style) "
+time_format = "%T"
+style = "dimmed white"

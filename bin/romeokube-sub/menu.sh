@@ -6,4 +6,4 @@ else
 	SUB=$1
 fi
 
-[ -n "$SUB" ] && [ "$SUB" != "quit" ] && source $Romeokub_PATH/bin/Romeokub-sub/$SUB.sh
+[ -n "$SUB" ] && [ "$SUB" != "quit" ] && source "$Romeokub_PATH"/bin/romeokube-sub/"$SUB".sh

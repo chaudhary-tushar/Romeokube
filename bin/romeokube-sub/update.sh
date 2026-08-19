@@ -24,8 +24,8 @@ else
 	*) INSTALLER_FILE="$Romeokub_PATH/install/terminal/app-$INSTALLER.sh" ;;
 	esac
 
-	source $INSTALLER_FILE && gum spin --spinner globe --title "Update completed!" -- sleep 3
+	source "$INSTALLER_FILE" && gum spin --spinner globe --title "Update completed!" -- sleep 3
 fi
 
 clear
-source $Romeokub_PATH/bin/Romeokub
+source "$Romeokub_PATH"/bin/romeokube

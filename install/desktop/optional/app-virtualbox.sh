@@ -5,4 +5,4 @@
 # for a guide on how to run Ubuntu inside it.
 
 sudo apt install -y virtualbox virtualbox-ext-pack
-sudo usermod -aG vboxusers ${USER}
+sudo usermod -aG vboxusers "${USER}"

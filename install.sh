@@ -1,10 +1,25 @@
 #!/bin/bash
 
-# Exit immediately if a command exits with a non-zero status
-set -e
+set -euo pipefail
 
-# Give people a chance to retry running the installation
-trap 'echo "Romeokub installation failed! You can retry by running: source ~/.local/share/Romeokub/install.sh"' ERR
+ROMEOKUB_ROLLBACK_LOG=$(mktemp /tmp/romeokub-rollback-XXXXXX)
+
+cleanup() {
+  local exit_code=$?
+  if [ "$exit_code" -ne 0 ]; then
+    echo "Romeokub installation failed with exit code $exit_code!"
+    if [ -s "$ROMEOKUB_ROLLBACK_LOG" ]; then
+      echo "Installed items:"
+      cat "$ROMEOKUB_ROLLBACK_LOG"
+      echo "You can retry by running: source ~/.local/share/Romeokub/install.sh"
+    fi
+  fi
+  rm -f "$ROMEOKUB_ROLLBACK_LOG"
+}
+trap cleanup ERR EXIT
+
+# Load central version file
+source ~/.local/share/Romeokub/versions
 
 # Check the distribution name and version and abort if incompatible
 source ~/.local/share/Romeokub/install/check-version.sh

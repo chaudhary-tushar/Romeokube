@@ -1,0 +1,5 @@
+# Central version file for Romeokube
+# Update these when newer versions are needed
+GUM_VERSION="0.14.3"
+GB_VERSION="6.4.0"
+TYPORA_VERSION="1.10.8"

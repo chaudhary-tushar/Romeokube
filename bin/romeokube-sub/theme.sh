@@ -25,4 +25,4 @@ if [ -n "$THEME" ] && [ "$THEME" != "<<-back" ]; then
   # source $Romeokub_PATH/themes/$THEME/chrome.sh
 fi
 
-source $Romeokub_PATH/bin/Romeokub-sub/menu.sh
+source $Romeokub_PATH/bin/romeokube-sub/menu.sh
