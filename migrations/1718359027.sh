@@ -40,7 +40,6 @@ source "$Romeokub_PATH"/install/desktop/set-gnome-settings.sh
 # Install new apps
 source "$Romeokub_PATH"/install/desktop/a-flatpak.sh
 source "$Romeokub_PATH"/install/desktop/app-gnome-sushi.sh
-source "$Romeokub_PATH"/install/desktop/app-localsend.sh
 source "$Romeokub_PATH"/install/desktop/app-obsidian.sh
 source "$Romeokub_PATH"/install/terminal/app-fastfetch.sh
 source "$Romeokub_PATH"/install/terminal/apps-terminal.sh
