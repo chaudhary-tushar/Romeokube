@@ -2,9 +2,11 @@
 
 # Only ask for default desktop app choices when running Gnome
 if [[ "$XDG_CURRENT_DESKTOP" == *"GNOME"* ]]; then
-  OPTIONAL_APPS=("Bitwarden" "Spotify" "Zoom" "Dropbox" "Firefox" "Telegram")
-  DEFAULT_OPTIONAL_APPS='Bitwarden,Spotify'
-  export Romeokub_FIRST_RUN_OPTIONAL_APPS=$(gum choose "${OPTIONAL_APPS[@]}" --no-limit --selected $DEFAULT_OPTIONAL_APPS --height 8 --header "Select optional apps" | tr ' ' '-')
+  # Apps available as optional install choices (not pre-selected by default).
+  # Firefox and Telegram appear here but are NOT pre-selected.
+  # Cozy, Localsend, and Minecraft are intentionally absent from Romeokube.
+  OPTIONAL_APPS=("Firefox" "Telegram")
+  export Romeokub_FIRST_RUN_OPTIONAL_APPS=$(gum choose "${OPTIONAL_APPS[@]}" --no-limit --height 5 --header "Select optional apps (none pre-selected)")
 fi
 
 AVAILABLE_LANGUAGES=("Ruby on Rails" "Node.js" "Go" "PHP" "Python" "Elixir" "Rust" "Java")

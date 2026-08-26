@@ -2,21 +2,15 @@
 
 # Favorite apps for dock
 apps=(
-	"google-chrome.desktop"
+	"brave-browser.desktop"
 	"Alacritty.desktop"
 	"Neovim.desktop"
 	"code.desktop"
 	"WhatsApp.desktop"
-	"signal-desktop.desktop"
-	"Zoom.desktop"
-	"spotify.desktop"
-	"steam.desktop"
 	"pinta_pinta.desktop"
 	"md.obsidian.Obsidian.desktop"
 	"Activity.desktop"
-	"Docker.desktop"
 	"Romeokub.desktop"
-	"1password.desktop"
 	"org.gnome.Settings.desktop"
 	"org.gnome.Nautilus.desktop"
 )

@@ -48,13 +48,14 @@ web2app() {
 Version=1.0
 Name=$APP_NAME
 Comment=$APP_NAME
-Exec=google-chrome --app="$APP_URL" --name="$APP_NAME" --class="$APP_NAME" --window-size=800,600
+Exec=brave-browser --app="$APP_URL" --user-data-dir="$HOME/.config/webapp/${APP_NAME,,}" --class="$APP_NAME" --name="$APP_NAME"
 Terminal=false
 Type=Application
 Icon=$ICON_PATH
 Categories=GTK;
 MimeType=text/html;text/xml;application/xhtml_xml;
 StartupNotify=true
+StartupWMClass=$APP_NAME
 EOF
 
   chmod +x "$DESKTOP_FILE"
@@ -70,9 +71,11 @@ web2app-remove() {
   local ICON_DIR="$HOME/.local/share/applications/icons"
   local DESKTOP_FILE="$HOME/.local/share/applications/${APP_NAME}.desktop"
   local ICON_PATH="${ICON_DIR}/${APP_NAME}.png"
+  local WEBAPP_DIR="$HOME/.config/webapp/${APP_NAME,,}"
 
   rm "$DESKTOP_FILE"
   rm "$ICON_PATH"
+  rm -rf "$WEBAPP_DIR"
 }
 
 # Move a reference to a .desktop file, like Spotify.desktop, to a named folder, like Xtra.
